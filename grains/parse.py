@@ -1,4 +1,6 @@
 import pdfplumber
+import re 
+from datetime import datetime
 
 def to_number(text):
     text = text.replace(".", "")   
@@ -43,3 +45,10 @@ def parse_board_prices(path):
                 prices.append({"grain": " ".join(name_parts), "price": to_number(text), "type": "estimativo"})
 
     return prices
+
+def parse_price_date(path):
+    # Devuelve la fecha de los precios pizarra del boletín.
+    with pdfplumber.open(path) as pdf:
+        text = pdf.pages[0].extract_text()
+
+    return text 
